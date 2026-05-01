@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Raj's Personal Portfolio – Full Stack Web Developer showcasing skills, projects, and accomplishments." />
+  <title>Raj | Full Stack Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="logo-bracket">&lt;</span>Raj<span class="logo-bracket">/&gt;</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-greeting">👋 Hello, I'm</p>
+        <h1 class="hero-name">Raj Sharma</h1>
+        <div class="hero-title">
+          <span class="static-text">I'm a </span>
+          <span class="dynamic-text" id="dynamicText"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+        <p class="hero-summary">
+          Passionate about crafting immersive digital experiences through clean code,
+          creative design, and cutting-edge web technologies.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Let's Connect</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num" data-target="15">0</span>+
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="3">0</span>+
+            <span class="stat-label">Years Exp</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="10">0</span>+
+            <span class="stat-label">Technologies</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <div class="hero-image-ring ring-1"></div>
+        <div class="hero-image-ring ring-2"></div>
+        <div class="hero-image-ring ring-3"></div>
+        <div class="hero-image-container">
+          <img src="assets/profile.png" alt="Raj Sharma – Full Stack Developer" class="hero-photo" />
+        </div>
+        <div class="floating-badge badge-1"><i class="fab fa-react"></i> React</div>
+        <div class="floating-badge badge-2"><i class="fab fa-node-js"></i> Node.js</div>
+        <div class="floating-badge badge-3"><i class="fab fa-python"></i> Python</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="section-header">
+      <span class="section-tag">Get To Know Me</span>
+      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-image-side">
+        <div class="about-img-frame">
+          <img src="assets/profile.png" alt="About Raj" class="about-photo" />
+          <div class="about-img-decoration"></div>
+        </div>
+        <div class="about-info-cards">
+          <div class="info-card"><i class="fas fa-map-marker-alt"></i> India 🇮🇳</div>
+          <div class="info-card"><i class="fas fa-briefcase"></i> Available for Work</div>
+        </div>
+      </div>
+      <div class="about-text-side">
+        <p class="about-bio">
+          I'm a <strong>Full Stack Web Developer</strong> and creative technologist with a knack for
+          building beautiful, functional, and performant web applications. I thrive at the intersection
+          of design and engineering.
+        </p>
+        <div class="about-tabs">
+          <button class="tab-btn active" data-tab="background" id="tab-background">Background</button>
+          <button class="tab-btn" data-tab="education" id="tab-education">Education</button>
+          <button class="tab-btn" data-tab="experience" id="tab-experience">Experience</button>
+        </div>
+        <div class="tab-content active" id="tab-content-background">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-info">
+                <h4>Full Stack Developer</h4>
+                <p>Specialized in building end-to-end web applications using modern JavaScript frameworks, RESTful APIs,
+                  and cloud services. Passionate about open source and developer experience.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-info">
+                <h4>Open Source Contributor</h4>
+                <p>Actively contributes to open-source projects, collaborating with global developers to solve
+                  real-world problems and improve developer tools.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-content-education">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-info">
+                <h4>B.Tech – Computer Science</h4>
+                <span class="timeline-meta">2021 – 2025 | XYZ University</span>
+                <p>Focused on algorithms, data structures, software engineering, and machine learning. Graduated with
+                  distinction.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-info">
+                <h4>Senior Secondary (XII) – Science</h4>
+                <span class="timeline-meta">2019 – 2021 | ABC School</span>
+                <p>Scored 94% with Physics, Chemistry, Mathematics, and Computer Science.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-content-experience">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-info">
+                <h4>Frontend Developer Intern</h4>
+                <span class="timeline-meta">June 2024 – Dec 2024 | TechCorp Pvt Ltd</span>
+                <p>Built responsive UI components using React.js & Tailwind, integrated REST APIs, and improved page
+                  load speed by 40%.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-info">
+                <h4>Freelance Web Developer</h4>
+                <span class="timeline-meta">2022 – Present</span>
+                <p>Delivered 10+ client projects ranging from e-commerce sites to custom CMS solutions across various
+                  domains.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills section">
+    <div class="section-header">
+      <span class="section-tag">What I Know</span>
+      <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+    </div>
+    <div class="skills-categories">
+      <div class="skill-category">
+        <h3><i class="fas fa-paint-brush"></i> Frontend</h3>
+        <div class="skill-bars">
+          <div class="skill-bar-item" data-skill="HTML/CSS" data-percent="95">
+            <div class="skill-bar-header"><span>HTML / CSS</span><span class="skill-pct">95%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target:95%"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item" data-skill="JavaScript" data-percent="90">
+            <div class="skill-bar-header"><span>JavaScript</span><span class="skill-pct">90%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target:90%"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item" data-skill="React.js" data-percent="88">
+            <div class="skill-bar-header"><span>React.js</span><span class="skill-pct">88%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target:88%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-server"></i> Backend</h3>
+        <div class="skill-bars">
+          <div class="skill-bar-item" data-skill="Node.js" data-percent="82">
+            <div class="skill-bar-header"><span>Node.js</span><span class="skill-pct">82%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target:82%"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item" data-skill="Python" data-percent="78">
+            <div class="skill-bar-header"><span>Python</span><span class="skill-pct">78%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target:78%"></div>
+            </div>
+          </div>
+          <div class="skill-bar-item" data-skill="MongoDB" data-percent="80">
+            <div class="skill-bar-header"><span>MongoDB</span><span class="skill-pct">80%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--target:80%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-category">
+        <h3><i class="fas fa-tools"></i> Tools & Others</h3>
+        <div class="tech-pills">
+          <span class="pill"><i class="fab fa-git-alt"></i> Git</span>
+          <span class="pill"><i class="fab fa-docker"></i> Docker</span>
+          <span class="pill"><i class="fab fa-aws"></i> AWS</span>
+          <span class="pill"><i class="fas fa-database"></i> SQL</span>
+          <span class="pill"><i class="fab fa-figma"></i> Figma</span>
+          <span class="pill"><i class="fab fa-linux"></i> Linux</span>
+          <span class="pill"><i class="fas fa-wind"></i> Tailwind</span>
+          <span class="pill"><i class="fas fa-fire"></i> Firebase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects section">
+    <div class="section-header">
+      <span class="section-tag">What I've Built</span>
+      <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+    </div>
+    <div class="projects-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web App</button>
+      <button class="filter-btn" data-filter="api">API</button>
+      <button class="filter-btn" data-filter="ui">UI/UX</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card" data-category="web">
+        <div class="project-card-glow"></div>
+        <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="project-badge">Web App</div>
+        <h3>ShopNow E-Commerce</h3>
+        <p>Full-stack e-commerce platform with cart, auth, payments & admin dashboard built with React & Node.js.</p>
+        <div class="project-tech"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+        <div class="project-links">
+          <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+      <div class="project-card featured" data-category="api">
+        <div class="project-card-glow"></div>
+        <div class="project-icon"><i class="fas fa-robot"></i></div>
+        <div class="project-badge featured-badge">⭐ Featured</div>
+        <h3>AI Chat Assistant</h3>
+        <p>Real-time AI-powered chat application integrating OpenAI API with streaming responses and conversation
+          history.</p>
+        <div class="project-tech"><span>Next.js</span><span>OpenAI</span><span>Socket.io</span></div>
+        <div class="project-links">
+          <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="ui">
+        <div class="project-card-glow"></div>
+        <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="project-badge">UI/UX</div>
+        <h3>Analytics Dashboard</h3>
+        <p>Beautiful data visualization dashboard with interactive charts, dark mode, and real-time data updates.</p>
+        <div class="project-tech"><span>React</span><span>Chart.js</span><span>Tailwind</span></div>
+        <div class="project-links">
+          <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="web">
+        <div class="project-card-glow"></div>
+        <div class="project-icon"><i class="fas fa-tasks"></i></div>
+        <div class="project-badge">Web App</div>
+        <h3>Task Flow Manager</h3>
+        <p>Kanban-style task management app with drag & drop, team collaboration, and deadline notifications.</p>
+        <div class="project-tech"><span>Vue.js</span><span>Firebase</span><span>CSS3</span></div>
+        <div class="project-links">
+          <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="api">
+        <div class="project-card-glow"></div>
+        <div class="project-icon"><i class="fas fa-cloud"></i></div>
+        <div class="project-badge">API</div>
+        <h3>Weather Forecast API</h3>
+        <p>RESTful weather API with caching, rate limiting, and geolocation-based weather data aggregation.</p>
+        <div class="project-tech"><span>Node.js</span><span>Redis</span><span>Express</span></div>
+        <div class="project-links">
+          <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="ui">
+        <div class="project-card-glow"></div>
+        <div class="project-icon"><i class="fas fa-palette"></i></div>
+        <div class="project-badge">UI/UX</div>
+        <h3>Design System Kit</h3>
+        <p>Reusable component library with 50+ accessible UI components, theming support, and Storybook docs.</p>
+        <div class="project-tech"><span>React</span><span>Storybook</span><span>TypeScript</span></div>
+        <div class="project-links">
+          <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live</a>
+          <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="section-header">
+      <span class="section-tag">Let's Talk</span>
+      <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="contact-intro">I'm currently open to new opportunities. Whether you have a project idea, a question,
+          or just want to say hi — my inbox is always open!</p>
+        <div class="contact-items">
+          <div class="contact-item"><i class="fas fa-envelope"></i><a
+              href="mailto:ansh@example.com">ansh@example.com</a></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>India 🇮🇳</span></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="Project Discussion" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo"><span class="logo-bracket">&lt;</span>Raj<span class="logo-bracket">/&gt;</span></div>
+      <p class="footer-text">Designed & Built with ❤️ by <strong>Raj Sharma</strong></p>
+      <p class="footer-copy">© 2025 Raj Sharma. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
